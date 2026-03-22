@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Hub School - Roorkee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark:  #1a4a1a;
+  --green:       #2d6a2d;
+  --green-light: #3d8b3d;
+  --red-dark:    #8b0000;
+  --red:         #a00000;
+  --red-bg:      #fdf0f0;
+  --red-section: #fff5f5;
+  --yellow:      #f5c518;
+  --yellow2:     #ffd700;
+  --black:       #1a1a1a;
+  --darkgray:    #2d2d2d;
+  --gray:        #555555;
+  --white:       #ffffff;
+  --border:      rgba(139,0,0,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Merriweather',serif; background:var(--red-bg); color:var(--black); overflow-x:hidden; }
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-thumb { background:var(--green); border-radius:3px; }
+
+/* ═══ NAV ═══ */
+nav {
+  position:fixed; top:0; width:100%; z-index:999;
+  background:var(--green-dark);
+  border-bottom:4px solid var(--yellow);
+  padding:0 5%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.nav-top {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0;
+}
+
+.logo-section { display:flex; align-items:center; gap:14px; text-decoration:none; }
+
+.logo-emblem {
+  width:56px; height:56px;
+  background:linear-gradient(135deg, var(--yellow), var(--yellow2));
+  border-radius:50%; border:3px solid var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem; font-weight:900; color:var(--green-dark);
+  box-shadow: 0 0 15px rgba(245,197,24,0.4);
+}
+
+.logo-text h1 {
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem; font-weight:900;
+  color:var(--white); letter-spacing:1px;
+}
+
+.logo-text p {
+  font-size:0.7rem; color:rgba(255,255,255,0.7);
+  letter-spacing:2px; text-transform:uppercase;
+}
+
+.nav-links { display:flex; gap:0; list-style:none; }
+
+.nav-links a {
+  color:rgba(255,255,255,0.85);
+  text-decoration:none; font-size:0.82rem;
+  font-weight:700; padding:8px 16px;
+  letter-spacing:0.5px; text-transform:uppercase;
+  transition:all .25s; border-bottom:3px solid transparent;
+  font-family:'Merriweather',serif;
+}
+
+.nav-links a:hover { color:var(--yellow); border-bottom-color:var(--yellow); }
+
+.nav-cta {
+  background:var(--yellow) !important;
+  color:var(--green-dark) !important;
+  padding:10px 20px !important;
+  border-radius:4px; border:none !important;
+}
+.nav-cta:hover { background:var(--yellow2) !important; transform:translateY(-1px); }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+.hamburger span { width:26px; height:2px; background:var(--white); border-radius:2px; display:block; }
+
+.mobile-menu { display:none; background:var(--green); padding:16px 5%; border-top:2px solid var(--yellow); }
+.mobile-menu.open { display:block; }
+.mobile-menu a { display:block; color:var(--white); text-decoration:none; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.1); font-size:0.88rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height:100vh;
+  background: linear-gradient(160deg, #6b0000 0%, #8b0000 40%, #a00000 70%, #6b0000 100%);
+  display:flex; align-items:center;
+  padding:110px 5% 70px;
+  position:relative; overflow:hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(245,197,24,0.03) 0px,
+    rgba(245,197,24,0.03) 1px,
+    transparent 1px,
+    transparent 40px
+  );
+}
+
+.hero::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:6px;
+  background:linear-gradient(90deg, var(--yellow), var(--yellow2), var(--yellow));
+}
+
+.hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; width:100%; position:relative; z-index:1; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(245,197,24,0.15); border:1px solid rgba(245,197,24,0.4);
+  color:var(--yellow); padding:8px 18px; border-radius:2px;
+  font-size:0.75rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:20px;
+  animation:fadeUp .8s ease both;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4vw,3.6rem); font-weight:900;
+  line-height:1.15; color:var(--white); margin-bottom:16px;
+  animation:fadeUp .9s ease .1s both;
+}
+
+.hero h1 span { color:var(--yellow); }
+
+.hero-sub {
+  color:rgba(255,255,255,0.8); font-size:0.95rem;
+  line-height:1.8; margin-bottom:28px; font-weight:300;
+  animation:fadeUp .9s ease .2s both;
+}
+
+.hero-est {
+  display:inline-block;
+  border-left:3px solid var(--yellow);
+  padding-left:14px;
+  color:rgba(255,255,255,0.6);
+  font-size:0.85rem; letter-spacing:1px;
+  margin-bottom:32px;
+  animation:fadeUp .9s ease .25s both;
+}
+
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp .9s ease .3s both; }
+
+.btn-yellow {
+  background:var(--yellow); color:var(--green-dark);
+  padding:14px 32px; border-radius:3px; font-weight:700;
+  font-size:0.9rem; text-decoration:none; display:inline-block;
+  transition:all .3s; font-family:'Merriweather',serif;
+  border:2px solid var(--yellow); text-transform:uppercase; letter-spacing:1px;
+}
+.btn-yellow:hover { background:var(--yellow2); transform:translateY(-2px); box-shadow:0 8px 25px rgba(245,197,24,.4); }
+
+.btn-outline-w {
+  background:transparent; color:var(--white);
+  padding:14px 32px; border-radius:3px; font-weight:700;
+  font-size:0.9rem; text-decoration:none; display:inline-block;
+  border:2px solid rgba(255,255,255,0.4); transition:all .3s;
+  font-family:'Merriweather',serif; text-transform:uppercase; letter-spacing:1px;
+}
+.btn-outline-w:hover { border-color:var(--yellow); color:var(--yellow); }
+
+.hero-stats {
+  display:flex; gap:30px; margin-top:44px; padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.15);
+  animation:fadeUp .9s ease .4s both; flex-wrap:wrap;
+}
+
+.stat-num {
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem; font-weight:900; color:var(--yellow); line-height:1;
+}
+.stat-lbl { color:rgba(255,255,255,0.55); font-size:0.72rem; margin-top:4px; text-transform:uppercase; letter-spacing:1px; }
+
+/* Hero Right */
+.hero-right { animation:fadeUp 1s ease .2s both; }
+
+.school-card {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(245,197,24,0.2);
+  border-radius:4px; padding:32px;
+  backdrop-filter:blur(10px);
+}
+
+.school-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--yellow); font-size:1.1rem; margin-bottom:20px;
+  padding-bottom:12px; border-bottom:1px solid rgba(245,197,24,0.2);
+  text-transform:uppercase; letter-spacing:1px;
+}
+
+.info-item {
+  display:flex; gap:12px; align-items:flex-start;
+  margin-bottom:16px; padding:12px;
+  background:rgba(255,255,255,0.05); border-radius:3px;
+}
+
+.info-icon {
+  width:36px; height:36px; flex-shrink:0;
+  background:rgba(245,197,24,0.15); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.95rem;
+}
+
+.info-item h4 { color:var(--yellow); font-size:0.72rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.info-item p { color:rgba(255,255,255,0.75); font-size:0.85rem; line-height:1.5; }
+.info-item a { color:rgba(255,255,255,0.75); text-decoration:none; }
+.info-item a:hover { color:var(--yellow); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);} }
+
+/* ═══ SECTIONS ═══ */
+section { padding:80px 5%; }
+
+.sec-tag {
+  display:inline-block; color:var(--green);
+  font-size:0.72rem; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; margin-bottom:10px;
+}
+
+.sec-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem); font-weight:900;
+  color:var(--red-dark); line-height:1.2; margin-bottom:12px;
+  position:relative; padding-bottom:16px;
+}
+
+.sec-title::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:60px; height:3px;
+  background:linear-gradient(90deg, var(--yellow), var(--yellow2));
+}
+
+.sec-title.center::after { left:50%; transform:translateX(-50%); }
+
+.sec-sub { color:var(--gray); font-size:0.92rem; line-height:1.8; max-width:560px; }
+
+/* ═══ ABOUT ═══ */
+.about { background:var(--white); }
+
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-top:44px; }
+
+.about-img-box {
+  background:linear-gradient(135deg, var(--red-dark), var(--red));
+  border-radius:4px; padding:40px;
+  text-align:center; position:relative;
+  border:4px solid var(--yellow);
+}
+
+.about-img-box::before {
+  content:''; position:absolute; top:8px; left:8px; right:-8px; bottom:-8px;
+  border:2px solid var(--green); border-radius:4px; z-index:-1;
+}
+
+.school-emblem-big {
+  width:120px; height:120px;
+  background:linear-gradient(135deg, var(--yellow), var(--yellow2));
+  border-radius:50%; margin:0 auto 20px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem; font-weight:900; color:var(--green-dark);
+  border:4px solid var(--white);
+  box-shadow:0 0 30px rgba(245,197,24,0.4);
+}
+
+.about-img-box h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.4rem; margin-bottom:8px; }
+.about-img-box p { color:rgba(255,255,255,0.7); font-size:0.85rem; letter-spacing:1px; }
+.est-badge {
+  display:inline-block; background:var(--yellow);
+  color:var(--green-dark); padding:6px 20px; border-radius:2px;
+  font-weight:700; font-size:0.85rem; margin-top:16px; letter-spacing:1px;
+}
+
+.about-points { margin-top:8px; }
+.about-point {
+  display:flex; gap:14px; align-items:flex-start;
+  margin-bottom:18px; padding:18px;
+  border-left:4px solid var(--yellow);
+  background:var(--red-section); transition:.3s;
+}
+.about-point:hover { border-left-color:var(--green); background:#f0f8f0; }
+.apoint-icon { font-size:1.5rem; flex-shrink:0; }
+.about-point h4 { color:var(--red-dark); font-size:0.92rem; font-weight:700; margin-bottom:4px; font-family:'Playfair Display',serif; }
+.about-point p { color:var(--gray); font-size:0.83rem; line-height:1.65; }
+
+/* ═══ COURSES ═══ */
+.courses { background:var(--red-section); }
+.courses-hdr { text-align:center; margin-bottom:50px; }
+.courses-hdr .sec-sub { margin:0 auto; }
+
+.courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+
+.course-card {
+  background:var(--white); border-radius:4px; overflow:hidden;
+  border:1px solid var(--border); transition:all .35s;
+  box-shadow:0 2px 15px rgba(139,0,0,0.08);
+}
+
+.course-card:hover { transform:translateY(-6px); box-shadow:0 15px 40px rgba(139,0,0,0.15); }
+
+.course-header {
+  background:linear-gradient(135deg, var(--green-dark), var(--green));
+  padding:22px 24px; position:relative;
+}
+
+.course-header::after {
+  content:''; position:absolute; bottom:-1px; left:0; right:0;
+  height:3px; background:var(--yellow);
+}
+
+.course-header h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--white); font-size:1.15rem; font-weight:700;
+}
+
+.course-header .grade {
+  color:var(--yellow); font-size:0.78rem; margin-top:4px; font-weight:700; letter-spacing:1px;
+}
+
+.course-body { padding:22px 24px; }
+
+.subject-list { list-style:none; }
+.subject-list li {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 0; border-bottom:1px solid rgba(139,0,0,0.08);
+  font-size:0.87rem; color:var(--darkgray);
+}
+.subject-list li:last-child { border:none; }
+.subject-list li::before { content:'✦'; color:var(--yellow); font-size:0.7rem; flex-shrink:0; }
+
+.course-footer { padding:0 24px 22px; }
+
+.btn-enroll {
+  display:block; text-align:center;
+  background:var(--yellow); color:var(--green-dark);
+  padding:12px; border-radius:3px; font-weight:700;
+  text-decoration:none; font-size:0.85rem; transition:.3s;
+  text-transform:uppercase; letter-spacing:1px; border:2px solid var(--yellow);
+  font-family:'Merriweather',serif;
+}
+.btn-enroll:hover { background:var(--green-dark); color:var(--yellow); border-color:var(--green-dark); }
+
+/* ═══ TEACHERS ═══ */
+.teachers { background:var(--white); }
+.teachers-hdr { margin-bottom:50px; }
+
+.teachers-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+
+.teacher-card {
+  background:var(--white);
+  border:1px solid var(--border); border-radius:4px;
+  overflow:hidden; transition:.35s;
+  box-shadow:0 2px 12px rgba(139,0,0,0.06);
+}
+
+.teacher-card:hover { transform:translateY(-5px); box-shadow:0 12px 35px rgba(139,0,0,0.12); }
+
+.teacher-top {
+  background:linear-gradient(135deg, var(--red-dark), var(--red));
+  padding:28px; text-align:center;
+  border-bottom:3px solid var(--yellow);
+}
+
+.t-avatar {
+  width:80px; height:80px; border-radius:50%;
+  background:linear-gradient(135deg, var(--yellow), var(--yellow2));
+  margin:0 auto 14px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:2rem; font-weight:900;
+  color:var(--green-dark); border:3px solid var(--white);
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.teacher-top h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.05rem; margin-bottom:4px; }
+.teacher-top .t-sub { color:var(--yellow); font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+
+.teacher-body { padding:20px; }
+
+.t-info {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 0; border-bottom:1px solid rgba(139,0,0,0.08);
+  font-size:0.85rem; color:var(--gray);
+}
+.t-info:last-child { border:none; }
+.t-info span { color:var(--red-dark); font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:.5px; display:block; margin-right:auto; }
+
+/* ═══ FACILITIES ═══ */
+.facilities { background:linear-gradient(135deg, #6b0000, #8b0000, #6b0000); position:relative; }
+
+.facilities::before {
+  content:''; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245,197,24,0.04) 0px, rgba(245,197,24,0.04) 1px,
+    transparent 1px, transparent 60px
+  );
+}
+
+.facilities .sec-tag { color:var(--yellow); }
+.facilities .sec-title { color:var(--white); }
+.facilities .sec-title::after { background:linear-gradient(90deg, var(--yellow), var(--yellow2)); }
+.facilities .sec-sub { color:rgba(255,255,255,0.65); }
+.facilities .sec-title.center::after { left:50%; transform:translateX(-50%); }
+
+.facilities-hdr { text-align:center; margin-bottom:50px; position:relative; z-index:1; }
+
+.facilities-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; position:relative; z-index:1; }
+
+.facility-card {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(245,197,24,0.2);
+  border-radius:4px; padding:30px; text-align:center;
+  transition:.35s;
+}
+
+.facility-card:hover {
+  background:rgba(245,197,24,0.1);
+  border-color:rgba(245,197,24,0.5);
+  transform:translateY(-5px);
+}
+
+.facility-icon {
+  width:70px; height:70px;
+  background:linear-gradient(135deg, var(--yellow), var(--yellow2));
+  border-radius:50%; margin:0 auto 18px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem;
+  box-shadow:0 4px 20px rgba(245,197,24,0.3);
+}
+
+.facility-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--white); font-size:1rem; margin-bottom:8px;
+}
+
+.facility-card p { color:rgba(255,255,255,0.6); font-size:0.82rem; line-height:1.6; }
+
+/* ═══ CONTACT ═══ */
+.contact { background:var(--red-section); }
+
+.contact-wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:44px; }
+
+.contact-info { }
+
+.c-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:22px; }
+
+.c-icon {
+  width:46px; height:46px; flex-shrink:0;
+  background:var(--green-dark); border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; border:2px solid var(--yellow);
+}
+
+.c-item h4 { color:var(--green-dark); font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.c-item p { color:var(--gray); font-size:0.9rem; line-height:1.6; }
+.c-item a { color:var(--gray); text-decoration:none; }
+.c-item a:hover { color:var(--red-dark); }
+
+.msg-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--green-dark); color:var(--white);
+  padding:14px 28px; border-radius:3px; font-weight:700;
+  text-decoration:none; transition:.3s; font-size:0.88rem;
+  border:2px solid var(--green-dark); margin-top:8px;
+  text-transform:uppercase; letter-spacing:1px;
+  font-family:'Merriweather',serif;
+}
+.msg-btn:hover { background:var(--white); color:var(--green-dark); }
+
+.contact-form {
+  background:var(--white);
+  border:1px solid var(--border); border-radius:4px;
+  padding:36px; box-shadow:0 4px 20px rgba(139,0,0,0.08);
+  border-top:4px solid var(--yellow);
+}
+
+.contact-form h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--red-dark); font-size:1.4rem; margin-bottom:24px;
+  padding-bottom:14px; border-bottom:1px solid var(--border);
+}
+
+.fg { margin-bottom:16px; }
+.fg label { display:block; color:var(--green-dark); font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
+.fg input, .fg select, .fg textarea {
+  width:100%; padding:12px 15px;
+  background:var(--red-section); border:1px solid var(--border);
+  border-radius:3px; color:var(--black);
+  font-family:'Merriweather',serif; font-size:0.88rem;
+  outline:none; transition:border-color .3s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--green); }
+.fg select option { background:var(--white); }
+.fg textarea { resize:vertical; min-height:90px; }
+
+.submit-btn {
+  width:100%; padding:14px;
+  background:var(--yellow); color:var(--green-dark);
+  border:2px solid var(--yellow); border-radius:3px;
+  font-weight:700; font-size:0.9rem; cursor:pointer;
+  transition:.3s; font-family:'Merriweather',serif;
+  text-transform:uppercase; letter-spacing:1px;
+}
+.submit-btn:hover { background:var(--green-dark); color:var(--yellow); border-color:var(--green-dark); }
+
+/* ═══ PRIVACY MODAL ═══ */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:var(--white); border:3px solid var(--yellow); border-radius:4px; padding:36px; max-width:620px; width:90%; max-height:80vh; overflow-y:auto; position:relative; }
+.modal-box h2 { font-family:'Playfair Display',serif; color:var(--red-dark); margin-bottom:20px; font-size:1.5rem; border-bottom:2px solid var(--yellow); padding-bottom:12px; }
+.modal-close { position:absolute; top:14px; right:18px; color:var(--gray); font-size:1.4rem; cursor:pointer; border:none; background:none; }
+.modal-box h3 { color:var(--green-dark); font-size:0.95rem; margin:16px 0 6px; font-family:'Playfair Display',serif; }
+.modal-box p { color:var(--gray); font-size:0.87rem; line-height:1.75; margin-bottom:6px; }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background:var(--green-dark);
+  border-top:4px solid var(--yellow);
+  padding:28px 5%; text-align:center;
+}
+footer p { color:rgba(255,255,255,0.5); font-size:0.8rem; }
+footer span { color:var(--yellow); }
+.flinks { display:flex; justify-content:center; gap:24px; margin-bottom:12px; flex-wrap:wrap; }
+.flinks a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.8rem; cursor:pointer; transition:.2s; }
+.flinks a:hover { color:var(--yellow); }
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px) {
+  .hero-inner { grid-template-columns:1fr; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-wrap { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+}
+@media(max-width:480px) {
+  .hero-stats { gap:18px; flex-wrap:wrap; }
+  .hero-btns { flex-direction:column; }
+  .btn-yellow, .btn-outline-w { text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <a href="#" class="logo-section">
+      <div class="logo-emblem">KH</div>
+      <div class="logo-text">
+        <h1>Knowledge Hub School</h1>
+        <p>Est. 2005 &nbsp;•&nbsp; Roorkee, Uttarakhand</p>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Classes</a></li>
+      <li><a href="#teachers">Faculty</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#courses" onclick="toggleMenu()">Classes</a>
+  <a href="#teachers" onclick="toggleMenu()">Faculty</a>
+  <a href="#facilities" onclick="toggleMenu()">Facilities</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">&#127891; Affiliated School — Uttarakhand Board</div>
+      <h1>Welcome to<br><span>Knowledge Hub</span><br>School</h1>
+      <p class="hero-sub">Knowledge Hub School was established in 2005 with the aim of providing quality education to every child. We nurture young minds with values, discipline, and academic excellence.</p>
+      <div class="hero-est">Serving Excellence in Education Since 2005</div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-yellow">Enquire Now &#8594;</a>
+        <a href="#courses" class="btn-outline-w">View Classes</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">19+</div><div class="stat-lbl">Years of Excellence</div></div>
+        <div><div class="stat-num">1200+</div><div class="stat-lbl">Students Enrolled</div></div>
+        <div><div class="stat-num">95%</div><div class="stat-lbl">Pass Rate</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="school-card">
+        <h3>&#128205; School Information</h3>
+        <div class="info-item">
+          <div class="info-icon">&#128205;</div>
+          <div>
+            <h4>Address</h4>
+            <p>130 Education Line, Green Valley<br>Roorkee, Uttarakhand 246281</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">&#128222;</div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:+919876527510">+91 98765 27510</a></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">&#128231;</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:knowledgehub123@gmail.com">knowledgehub123@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">&#128336;</div>
+          <div>
+            <h4>School Timings</h4>
+            <p>Mon – Sat: 8:00 AM – 2:30 PM</p>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://wa.me/919876527510" class="btn-yellow" style="display:block;text-align:center;" target="_blank">&#128172; Send Message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <span class="sec-tag">About Our School</span>
+  <h2 class="sec-title">Shaping Tomorrow's Leaders</h2>
+  <p class="sec-sub">A legacy of academic excellence and holistic development since 2005.</p>
+  <div class="about-grid">
+    <div>
+      <div class="about-img-box">
+        <div class="school-emblem-big">KH</div>
+        <h3>Knowledge Hub School</h3>
+        <p>Roorkee, Uttarakhand</p>
+        <div class="est-badge">Established 2005</div>
+      </div>
+    </div>
+    <div class="about-points">
+      <div class="about-point">
+        <span class="apoint-icon">&#127891;</span>
+        <div>
+          <h4>Our Mission</h4>
+          <p>Knowledge Hub School was established in 2005 with the aim of providing quality education to every child. We believe every student deserves the best learning environment.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <span class="apoint-icon">&#127775;</span>
+        <div>
+          <h4>Academic Excellence</h4>
+          <p>Our experienced faculty ensures comprehensive learning with focus on conceptual understanding and practical application in every subject.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <span class="apoint-icon">&#129309;</span>
+        <div>
+          <h4>Holistic Development</h4>
+          <p>Beyond academics, we nurture character, creativity, sports, and leadership skills to develop well-rounded individuals ready for the future.</p>
+        </div>
+      </div>
+      <div class="about-point">
+        <span class="apoint-icon">&#127942;</span>
+        <div>
+          <h4>Proven Results</h4>
+          <p>Our students consistently achieve outstanding results in board examinations with a 95% pass rate and numerous merit positions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="courses-hdr">
+    <span class="sec-tag">Our Classes</span>
+    <h2 class="sec-title center">Academic Programs</h2>
+    <p class="sec-sub">Comprehensive education from primary to senior secondary level with expert guidance.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-header">
+        <h3>Primary Classes</h3>
+        <div class="grade">Classes 1 – 5</div>
+      </div>
+      <div class="course-body">
+        <ul class="subject-list">
+          <li>English Language & Literature</li>
+          <li>Hindi & Regional Language</li>
+          <li>Mathematics — Foundations</li>
+          <li>Environmental Science (EVS)</li>
+          <li>General Knowledge & Arts</li>
+          <li>Computer Basics</li>
+        </ul>
+      </div>
+      <div class="course-footer">
+        <a href="#contact" class="btn-enroll">Enquire Now</a>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <h3>Secondary Classes</h3>
+        <div class="grade">Classes 6 – 10</div>
+      </div>
+      <div class="course-body">
+        <ul class="subject-list">
+          <li>English & Hindi Literature</li>
+          <li>Mathematics</li>
+          <li>Science — Physics, Chemistry, Biology</li>
+          <li>Social Science & History</li>
+          <li>Computer Science</li>
+          <li>Sanskrit / Third Language</li>
+        </ul>
+      </div>
+      <div class="course-footer">
+        <a href="#contact" class="btn-enroll">Enquire Now</a>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-header">
+        <h3>Senior Secondary</h3>
+        <div class="grade">Classes 11 – 12</div>
+      </div>
+      <div class="course-body">
+        <ul class="subject-list">
+          <li><strong>Science Stream:</strong></li>
+          <li>Physics</li>
+          <li>Chemistry</li>
+          <li>Mathematics</li>
+          <li><strong>Commerce Stream:</strong></li>
+          <li>Accounts & Business Studies</li>
+        </ul>
+      </div>
+      <div class="course-footer">
+        <a href="#contact" class="btn-enroll">Enquire Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="teachers" id="teachers">
+  <div class="teachers-hdr">
+    <span class="sec-tag">Our Faculty</span>
+    <h2 class="sec-title">Meet Our Expert Teachers</h2>
+    <p class="sec-sub">Dedicated and experienced educators committed to student success.</p>
+  </div>
+  <div class="teachers-grid">
+    <div class="teacher-card">
+      <div class="teacher-top">
+        <div class="t-avatar">R</div>
+        <h3>Rajesh Sharma Sir</h3>
+        <div class="t-sub">Mathematics Teacher</div>
+      </div>
+      <div class="teacher-body">
+        <div class="t-info">
+          <span>Subject</span>
+          Mathematics
+        </div>
+        <div class="t-info">
+          <span>Experience</span>
+          10 Years
+        </div>
+        <div class="t-info">
+          <span>Classes</span>
+          6th – 12th
+        </div>
+        <div class="t-info">
+          <span>Expertise</span>
+          Algebra, Calculus, Geometry
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-top">
+        <div class="t-avatar">P</div>
+        <h3>Priya Verma Mam</h3>
+        <div class="t-sub">Science Teacher</div>
+      </div>
+      <div class="teacher-body">
+        <div class="t-info"><span>Subject</span>Physics & Chemistry</div>
+        <div class="t-info"><span>Experience</span>8 Years</div>
+        <div class="t-info"><span>Classes</span>9th – 12th</div>
+        <div class="t-info"><span>Expertise</span>Board Exam Preparation</div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-top">
+        <div class="t-avatar">A</div>
+        <h3>Amit Kumar Sir</h3>
+        <div class="t-sub">Commerce Teacher</div>
+      </div>
+      <div class="teacher-body">
+        <div class="t-info"><span>Subject</span>Accounts & Business Studies</div>
+        <div class="t-info"><span>Experience</span>12 Years</div>
+        <div class="t-info"><span>Classes</span>11th – 12th</div>
+        <div class="t-info"><span>Expertise</span>Commerce Stream</div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-top">
+        <div class="t-avatar">S</div>
+        <h3>Sunita Devi Mam</h3>
+        <div class="t-sub">English Teacher</div>
+      </div>
+      <div class="teacher-body">
+        <div class="t-info"><span>Subject</span>English Literature</div>
+        <div class="t-info"><span>Experience</span>7 Years</div>
+        <div class="t-info"><span>Classes</span>1st – 10th</div>
+        <div class="t-info"><span>Expertise</span>Language & Writing Skills</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="facilities" id="facilities">
+  <div class="facilities-hdr">
+    <span class="sec-tag">Our Facilities</span>
+    <h2 class="sec-title center">World-Class Infrastructure</h2>
+    <p class="sec-sub" style="margin:0 auto">Modern facilities to support holistic learning and development.</p>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card">
+      <div class="facility-icon">&#128218;</div>
+      <h3>Library</h3>
+      <p>Well-stocked library with thousands of books, reference materials and reading space for students.</p>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">&#128187;</div>
+      <h3>Computer Lab</h3>
+      <p>Modern computer laboratory with high-speed internet and latest software for digital learning.</p>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">&#9917;</div>
+      <h3>Sports Ground</h3>
+      <p>Spacious sports ground for cricket, football, athletics and outdoor physical activities.</p>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">&#128250;</div>
+      <h3>Smart Classes</h3>
+      <p>Interactive smart classrooms with projectors and digital boards for engaging learning experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="sec-tag">Get In Touch</span>
+  <h2 class="sec-title">Contact & Admissions</h2>
+  <p class="sec-sub">We welcome you to visit our school and learn more about our programs and admissions process.</p>
+  <div class="contact-wrap">
+    <div>
+      <div class="c-item">
+        <div class="c-icon">&#128205;</div>
+        <div>
+          <h4>School Address</h4>
+          <p>130 Education Line, Green Valley<br>Roorkee, Uttarakhand — 246281<br>India</p>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">&#128222;</div>
+        <div>
+          <h4>Phone Number</h4>
+          <p><a href="tel:+919876527510">+91 98765 27510</a></p>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">&#128231;</div>
+        <div>
+          <h4>Email Address</h4>
+          <p><a href="mailto:knowledgehub123@gmail.com">knowledgehub123@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">&#128336;</div>
+        <div>
+          <h4>School Hours</h4>
+          <p>Monday – Saturday<br>8:00 AM – 2:30 PM</p>
+        </div>
+      </div>
+      <a href="https://wa.me/919876527510?text=Hello%20Knowledge%20Hub%20School!%20I%20want%20to%20enquire%20about%20admissions." class="msg-btn" target="_blank" rel="noopener noreferrer">
+        &#128172; Send Message on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send Enquiry</h3>
+      <div class="fg"><label>Parent / Student Name</label><input type="text" placeholder="Your full name..."></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="fg"><label>Class Seeking Admission</label>
+        <select>
+          <option>Primary (Class 1-5)</option>
+          <option>Secondary (Class 6-10)</option>
+          <option>Senior Secondary Science (11-12)</option>
+          <option>Senior Secondary Commerce (11-12)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Any questions or requirements..."></textarea></div>
+      <button class="submit-btn" id="submitBtn">Submit Enquiry &#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Classes</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#contact">Contact</a>
+    <a id="privacyLink">Privacy Policy</a>
+  </div>
+  <p>&#169; 2024 <span>Knowledge Hub School</span> &nbsp;&#8226;&nbsp; Roorkee, Uttarakhand &nbsp;&#8226;&nbsp; All Rights Reserved</p>
+  <p style="margin-top:6px">&#128222; <span>+91 98765 27510</span> &nbsp;|&nbsp; &#128231; <span>knowledgehub123@gmail.com</span></p>
+</footer>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closePrivacy">&#10005;</button>
+    <h2>Privacy Policy</h2>
+    <h3>1. Information We Collect</h3>
+    <p>When you submit an enquiry form, we collect your name, phone number and class preference. This information is used only to respond to your admission enquiry.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>Your information is used solely to contact you regarding admissions, school events and academic information. We do not share your data with third parties.</p>
+    <h3>3. Data Security</h3>
+    <p>Knowledge Hub School takes appropriate measures to protect your personal information. All data is stored securely and used only for educational communication purposes.</p>
+    <h3>4. Cookies</h3>
+    <p>Our website uses basic cookies to improve your browsing experience. No tracking cookies are used.</p>
+    <h3>5. Contact</h3>
+    <p>For any privacy related queries, contact us at: <strong>knowledgehub123@gmail.com</strong> or call <strong>+91 98765 27510</strong></p>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("mobileMenu").classList.toggle("open");
+}
+
+document.getElementById("privacyLink").addEventListener("click", function() {
+  document.getElementById("privacyModal").classList.add("open");
+});
+
+document.getElementById("closePrivacy").addEventListener("click", function() {
+  document.getElementById("privacyModal").classList.remove("open");
+});
+
+document.querySelectorAll(".modal-overlay").forEach(function(m) {
+  m.addEventListener("click", function(e) {
+    if (e.target === this) this.classList.remove("open");
+  });
+});
+
+document.getElementById("submitBtn").addEventListener("click", function() {
+  alert("Thank you for your enquiry!\n\nKnowledge Hub School will contact you shortly.\n\nPhone: +91 98765 27510\nEmail: knowledgehub123@gmail.com");
+});
+</script>
+</body>
+</html>
